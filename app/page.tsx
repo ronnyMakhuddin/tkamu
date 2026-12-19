@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getAdmin, getSiswa } from '@/lib/auth';
 import LoginCard from './LoginCard';
+import Credit from '@/components/Credit';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,6 +32,7 @@ export default async function Home() {
         </div>
       </section>
       <LoginCard />
+      <Credit className="lg:col-span-2 text-center -mt-4" />
     </main>
   );
 }

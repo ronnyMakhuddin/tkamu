@@ -21,7 +21,7 @@ export default function Ujian() {
 
   return (
     <>
-      <PageHead title="Ujian & Monitor" sub="Atur paket ujian, token, dan pantau peserta" />
+      <PageHead title="Ujian & Monitor" sub="Atur paket ujian dan pantau peserta" />
       <div className="clay p-5 grid sm:grid-cols-[1fr_120px_1fr_120px_auto] gap-3 mb-6">
         <input className="input" placeholder="Nama ujian, mis. TKA Matematika SD 2026" value={f.nama} onChange={(e) => setF({ ...f, nama: e.target.value })} />
         <select className="select" value={f.jenjang} onChange={(e) => setF({ ...f, jenjang: e.target.value, mapel_id: '' })}>{JENJANG.map((j) => <option key={j}>{j}</option>)}</select>
@@ -37,7 +37,7 @@ export default function Ujian() {
                 <div className="flex flex-wrap gap-1.5 mt-2"><span className="chip chip-pri">{u.jenjang}</span>{u.mapel && <span className="chip chip-gray">{u.mapel}</span>}<span className="chip chip-gray">⏱ {u.durasi_menit} mnt</span></div></div>
               <button onClick={() => toggle(u)} className={`chip ${u.aktif ? 'chip-mint' : 'chip-gray'} cursor-pointer`}>{u.aktif ? '● Aktif' : '○ Nonaktif'}</button>
             </div>
-            <div className="clay-inset mt-4 p-3 flex items-center justify-between"><span className="text-xs text-[var(--muted)] font-bold">TOKEN</span><span className="font-mono font-black text-xl tracking-[.25em] text-[var(--pri-d)]">{u.token}</span></div>
+            <div className="clay-inset mt-4 p-3 flex items-center justify-between"><span className="text-xs text-[var(--muted)] font-bold">BOLEH DIULANG</span><span className="font-black text-[var(--pri-d)]">{u.maks_percobaan > 0 ? `maks ${u.maks_percobaan}×` : 'tanpa batas'}</span></div>
             <div className="grid grid-cols-3 text-center mt-4 text-sm">
               <div><div className="font-extrabold text-xl">{u.jumlah_soal}</div><div className="text-[var(--muted)] text-xs">soal</div></div>
               <div><div className="font-extrabold text-xl">{u.peserta}</div><div className="text-[var(--muted)] text-xs">peserta</div></div>

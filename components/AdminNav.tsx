@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { api } from '@/lib/client';
+import Credit from './Credit';
 
 const MENU = [
   ['/admin', '🏠', 'Dasbor'],
@@ -37,6 +38,7 @@ export default function AdminNav({ nama }: { nama: string }) {
             </Link>
           ))}
           <button className="btn btn-ghost btn-sm mt-3" onClick={async () => { await api('/api/auth/logout', { body: {} }); router.replace('/'); }}>Keluar</button>
+          <Credit className="text-center mt-3" />
         </nav>
       </div>
     </aside>

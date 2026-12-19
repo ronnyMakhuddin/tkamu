@@ -26,8 +26,8 @@ function raw(): Runner {
 async function ensureSchema() {
   const s = raw();
   const [{ ok }] = (await s.query("select to_regclass('cbt_tka.log_pelanggaran') is not null as ok")) as { ok: boolean }[];
-  if (ok) return;
-  const stmts = SCHEMA_SQL.split(/;\s*\n/).map((x) => x.replace(/--.*$/gm, '').trim()).filter(Boolean);
+  const [buat, migrasi] = SCHEMA_SQL.split('-- Migrasi (aman dijalankan berulang)');
+  const stmts = (ok ? migrasi : buat + migrasi).split(/;\s*\n/).map((x) => x.replace(/--.*$/gm, '').trim()).filter(Boolean);
   for (const st of stmts) await s.query(st);
 }
 

@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Rich from '@/components/Rich';
+import Credit from '@/components/Credit';
 import { api } from '@/lib/client';
 import { fxClick, fxFinish, fxPick, fxSwish, fxWarn } from '@/lib/fx';
 import { JENIS_LANGGAR } from '@/lib/format';
@@ -169,6 +170,7 @@ export default function ExamRoom({ id }: { id: number }) {
         <h1 className="text-2xl font-extrabold mt-3">Ujian selesai!</h1>
         {hasil.nilai != null ? <><div className="text-7xl font-extrabold text-[var(--pri)] mt-4">{Number(hasil.nilai)}</div><p className="text-[var(--muted)] font-bold">Nilai kamu</p></> : <p className="text-[var(--muted)] mt-3">Jawabanmu sudah tersimpan. Nilai akan diumumkan oleh guru.</p>}
         <div className="flex gap-3 justify-center mt-7"><Link href={`/siswa/riwayat/${id}`} className="btn btn-ghost">Lihat hasil</Link><Link href="/siswa" className="btn btn-pri">Kembali</Link></div>
+        <Credit className="mt-6" />
       </div>
     </div>
   );

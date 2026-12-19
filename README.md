@@ -1,5 +1,7 @@
 # CBT TKA — Tes Kemampuan Akademik (SD · SMP · SMA)
 
+**by Ronny Makhfuddin Akbar**
+
 Aplikasi ujian berbasis komputer (Next.js + Neon Postgres) dengan desain **claymorphism** dan efek animasi **Sakuga VFX**.
 
 ## Fitur
@@ -7,7 +9,8 @@ Aplikasi ujian berbasis komputer (Next.js + Neon Postgres) dengan desain **claym
 - **Tipe soal**: Pilihan Ganda, PG Kompleks (MCMA), PG Kompleks Kategori (Benar/Salah, Sesuai/Tidak Sesuai, Ya/Tidak, Fakta/Opini).
 - **Editor soal** dengan **rumus LaTeX** (`$...$`, `$$...$$`, toolbar rumus), **unggah/tempel gambar** (dikompres ke WebP, disimpan di Neon), pratinjau langsung.
 - **Impor soal** dari Excel/CSV/JSON + template Excel berpetunjuk; mapel dibuat otomatis.
-- **Ujian**: jenjang, mapel, durasi, jadwal buka/tutup, token, acak soal & opsi, skor parsial, bobot.
+- **Ujian tanpa token**: jenjang, mapel, durasi, jadwal buka/tutup, acak soal & opsi, skor parsial, bobot.
+- **Ujian bisa diulang**: tiap pengulangan menjadi percobaan ke-1, ke-2, dst. dan semuanya tersimpan di riwayat (nilai terakhir & terbaik). Batas pengulangan bisa diatur (0 = tanpa batas).
 - **Anti curang**: wajib layar penuh, deteksi pindah tab/aplikasi, kehilangan fokus, keluar layar penuh, DevTools, layar terbagi, salin/tempel, klik kanan, tombol pintas, cetak/tangkap layar; watermark nama siswa; konten diburamkan saat tidak fokus; **kunci otomatis** setelah N pelanggaran (dibuka pengawas); satu akun = satu perangkat aktif; kunci jawaban tidak pernah dikirim ke peramban; waktu dihitung di server.
 - **Monitor pengawas** real-time: status, progres, online/offline, pelanggaran, buka kunci, tambah waktu, paksa selesai, reset, ekspor Excel.
 - **Riwayat pengerjaan** siswa (untuk siswa dan admin) dengan log pelanggaran.

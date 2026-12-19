@@ -15,7 +15,7 @@ export default function Riwayat() {
         {rows?.map((r) => {
           const isi = (
             <>
-              <div><b>{r.ujian}</b><div className="flex flex-wrap gap-1.5 mt-1"><span className="chip chip-pri">{r.jenjang}</span>{r.mapel && <span className="chip chip-gray">{r.mapel}</span>}<span className="chip chip-gray">{tgl(r.mulai_at)}</span></div></div>
+              <div><b>{r.ujian}</b> <span className="chip chip-pri ml-1">Percobaan ke-{r.percobaan}</span><div className="flex flex-wrap gap-1.5 mt-1"><span className="chip chip-gray">{r.jenjang}</span>{r.mapel && <span className="chip chip-gray">{r.mapel}</span>}<span className="chip chip-gray">{tgl(r.mulai_at)}</span></div></div>
               <div className="flex items-center gap-3">
                 <span className={`chip ${r.status === 'selesai' ? 'chip-mint' : r.status === 'terkunci' ? 'chip-red' : 'chip-sun'}`}>{r.status}</span>
                 <span className="text-3xl font-extrabold">{r.nilai != null ? Number(r.nilai) : ''}</span>

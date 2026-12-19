@@ -30,7 +30,7 @@ export default function Tinjau({ params }: { params: Promise<{ id: string }> }) 
     <>
       <Link href="/siswa/riwayat" className="btn btn-ghost btn-sm mb-4">← Riwayat</Link>
       <div className="clay p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div><h2 className="text-2xl font-extrabold">{s.ujian}</h2><p className="text-sm text-[var(--muted)]">{tgl(s.mulai_at)} – {tgl(s.selesai_at)}</p></div>
+        <div><h2 className="text-2xl font-extrabold">{s.ujian} <span className="chip chip-pri align-middle">Percobaan ke-{s.percobaan}</span></h2><p className="text-sm text-[var(--muted)]">{tgl(s.mulai_at)} – {tgl(s.selesai_at)}</p></div>
         {s.nilai != null && <div className="text-center"><div className="text-5xl font-extrabold text-[var(--pri)]">{Number(s.nilai)}</div><div className="text-xs text-[var(--muted)] font-bold">{s.benar} benar dari {d.items.length}</div></div>}
       </div>
       {!d.tampil_pembahasan && <div className="clay p-6 text-center text-[var(--muted)]">Kunci jawaban dan pembahasan belum dibuka oleh guru.</div>}

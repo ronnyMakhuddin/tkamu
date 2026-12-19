@@ -6,7 +6,7 @@ export type Urutan = { soal_id: number; opsi: string[] }[];
 export type SesiRow = {
   id: number; ujian_id: number; siswa_id: number; mulai_at: string; batas_at: string; selesai_at: string | null;
   status: 'berlangsung' | 'terkunci' | 'selesai'; urutan: Urutan; jawaban: Record<string, any>; ragu: number[];
-  pelanggaran: number; nilai: number | null; benar: number | null;
+  pelanggaran: number; nilai: number | null; benar: number | null; percobaan: number;
 };
 
 export function shuffle<T>(a: T[]): T[] {

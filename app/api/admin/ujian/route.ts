@@ -8,7 +8,7 @@ export const GET = handle(async () => {
   await requireAdmin();
   return q(`select u.*, m.nama mapel,
     (select count(*)::int from cbt_tka.ujian_soal x where x.ujian_id=u.id) jumlah_soal,
-    (select count(*)::int from cbt_tka.sesi s where s.ujian_id=u.id) peserta,
+    (select count(distinct siswa_id)::int from cbt_tka.sesi s where s.ujian_id=u.id) peserta,
     (select count(*)::int from cbt_tka.sesi s where s.ujian_id=u.id and s.status='berlangsung') aktif_now
     from cbt_tka.ujian u left join cbt_tka.mapel m on m.id=u.mapel_id order by u.id desc`);
 });

@@ -15,7 +15,7 @@ export default function DetailSesi({ params }: { params: Promise<{ id: string }>
   const s = d.sesi;
   return (
     <>
-      <PageHead title={s.nama} sub={`${s.email} · ${s.ujian}`}>
+      <PageHead title={s.nama} sub={`${s.email} · ${s.ujian} · percobaan ke-${s.percobaan}`}>
         <Link href={`/admin/ujian/${s.ujian_id}/monitor`} className="btn btn-ghost btn-sm">← Monitor</Link>
         <Link href={`/admin/siswa/${s.siswa_id}`} className="btn btn-ghost btn-sm">Riwayat siswa</Link>
       </PageHead>

@@ -32,7 +32,6 @@ export default function AturUjian({ params }: { params: Promise<{ id: string }> 
     const el = e.currentTarget;
     try { await api(`/api/admin/ujian/${id}`, { method: 'PUT', body: u }); setMsg('Tersimpan ✔'); fxPop(el); } catch (x: any) { setMsg(x.message); }
   }
-  async function tokenBaru() { const r = await api(`/api/admin/ujian/${id}`, { method: 'PUT', body: { token_baru: true } }); set({ token: r.token }); }
   async function hapus() { if (confirm('Hapus ujian beserta semua hasil peserta?')) { await api(`/api/admin/ujian/${id}`, { method: 'DELETE' }); router.push('/admin/ujian'); } }
 
   const Cek = ({ k, l, d }: { k: string; l: string; d?: string }) => (
@@ -61,8 +60,7 @@ export default function AturUjian({ params }: { params: Promise<{ id: string }> 
             <div><label className="label">Dibuka</label><input className="input !text-sm" type="datetime-local" value={toLocal(u.mulai)} onChange={(e) => set({ mulai: fromLocal(e.target.value) })} /></div>
             <div><label className="label">Ditutup</label><input className="input !text-sm" type="datetime-local" value={toLocal(u.selesai)} onChange={(e) => set({ selesai: fromLocal(e.target.value) })} /></div>
           </div>
-          <div><label className="label">Token</label>
-            <div className="flex gap-2"><div className="clay-inset flex-1 px-4 py-3 font-mono font-black text-xl tracking-[.3em] text-[var(--pri-d)]">{u.token}</div><button className="btn btn-ghost" onClick={tokenBaru}>🔄 Baru</button></div></div>
+          <div><label className="label">Batas pengulangan per siswa (0 = tanpa batas)</label><input className="input" type="number" min={0} value={u.maks_percobaan} onChange={(e) => set({ maks_percobaan: Number(e.target.value) })} /></div>
           <div><label className="label">Batas pelanggaran sebelum terkunci (0 = tidak dikunci)</label><input className="input" type="number" min={0} value={u.maks_pelanggaran} onChange={(e) => set({ maks_pelanggaran: Number(e.target.value) })} /></div>
           <div><label className="label">Petunjuk untuk siswa</label><textarea className="textarea !font-sans" value={u.keterangan} onChange={(e) => set({ keterangan: e.target.value })} /></div>
           <div className="grid gap-2">

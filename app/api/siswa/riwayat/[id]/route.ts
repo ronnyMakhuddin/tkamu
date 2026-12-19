@@ -34,7 +34,7 @@ export const GET = handle(async (_: Request, { params }: Ctx) => {
     };
   }).filter(Boolean);
   return {
-    sesi: { id: s.id, ujian: s.ujian, mulai_at: s.mulai_at, selesai_at: s.selesai_at, nilai: s.tampil_nilai ? s.nilai : null, benar: s.tampil_nilai ? s.benar : null, pelanggaran: s.pelanggaran },
+    sesi: { id: s.id, percobaan: s.percobaan, ujian: s.ujian, mulai_at: s.mulai_at, selesai_at: s.selesai_at, nilai: s.tampil_nilai ? s.nilai : null, benar: s.tampil_nilai ? s.benar : null, pelanggaran: s.pelanggaran },
     tampil_pembahasan: tampil, ai: aiTersedia(), items,
   };
 });
