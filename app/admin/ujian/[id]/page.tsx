@@ -17,6 +17,7 @@ export default function AturUjian({ params }: { params: Promise<{ id: string }> 
   const [bank, setBank] = useState<any[]>([]);
   const [fm, setFm] = useState({ mapel_id: '', tipe: '', cari: '' });
   const [msg, setMsg] = useState('');
+  const [berubah, setBerubah] = useState(false);
   const router = useRouter();
 
   useEffect(() => { api(`/api/admin/ujian/${id}`).then(setU); api('/api/admin/mapel').then(setMapel); }, [id]);
@@ -25,12 +26,12 @@ export default function AturUjian({ params }: { params: Promise<{ id: string }> 
   const terpilih = useMemo(() => new Set<number>(u?.soal_ids || []), [u?.soal_ids]);
   const tampil = bank.filter((s) => (!fm.mapel_id || String(s.mapel_id) === fm.mapel_id) && (!fm.tipe || s.tipe === fm.tipe) && (!fm.cari || s.pertanyaan.toLowerCase().includes(fm.cari.toLowerCase())));
   if (!u) return <div className="clay p-10">Memuat…</div>;
-  const set = (p: any) => setU({ ...u, ...p });
+  const set = (p: any) => { setU({ ...u, ...p }); setBerubah(true); };
   const toggle = (sid: number) => set({ soal_ids: terpilih.has(sid) ? u.soal_ids.filter((x: number) => x !== sid) : [...u.soal_ids, sid] });
 
   async function simpan(e: React.MouseEvent<HTMLButtonElement>) {
     const el = e.currentTarget;
-    try { await api(`/api/admin/ujian/${id}`, { method: 'PUT', body: u }); setMsg('Tersimpan ✔'); fxPop(el); } catch (x: any) { setMsg(x.message); }
+    try { await api(`/api/admin/ujian/${id}`, { method: 'PUT', body: u }); setBerubah(false); setMsg('Tersimpan ✔'); fxPop(el); } catch (x: any) { setMsg(x.message); }
   }
   async function hapus() { if (confirm('Hapus ujian beserta semua hasil peserta?')) { await api(`/api/admin/ujian/${id}`, { method: 'DELETE' }); router.push('/admin/ujian'); } }
 
@@ -44,6 +45,7 @@ export default function AturUjian({ params }: { params: Promise<{ id: string }> 
   return (
     <>
       <PageHead title={u.nama} sub="Pengaturan ujian">
+        <Link href={`/pratinjau/${id}`} target="_blank" className="btn btn-ghost" onClick={(e) => { if (berubah) { e.preventDefault(); setMsg('Simpan dulu perubahannya, lalu buka pratinjau.'); } }}>👁️ Pratinjau</Link>
         <Link href={`/admin/ujian/${id}/monitor`} className="btn btn-ghost">📡 Monitor</Link>
         <button className="btn btn-pri" onClick={simpan}>💾 Simpan</button>
       </PageHead>
