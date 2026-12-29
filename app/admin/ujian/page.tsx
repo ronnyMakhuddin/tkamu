@@ -43,7 +43,8 @@ export default function Ujian() {
               <div><div className="font-extrabold text-xl">{u.peserta}</div><div className="text-[var(--muted)] text-xs">peserta</div></div>
               <div><div className="font-extrabold text-xl text-[var(--pri)]">{u.aktif_now}</div><div className="text-[var(--muted)] text-xs">sedang ujian</div></div>
             </div>
-            <div className="flex gap-2 mt-5">
+            <div className="flex flex-wrap gap-2 mt-5">
+              <Link href={`/pratinjau/${u.id}`} target="_blank" className="btn btn-ghost btn-sm flex-1">👁️ Pratinjau</Link>
               <Link href={`/admin/ujian/${u.id}`} className="btn btn-ghost btn-sm flex-1">⚙️ Atur</Link>
               <Link href={`/admin/ujian/${u.id}/monitor`} className="btn btn-pri btn-sm flex-1">📡 Monitor & Hasil</Link>
             </div>
